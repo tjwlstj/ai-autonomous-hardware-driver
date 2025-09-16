@@ -1,0 +1,178 @@
+{
+  "uart_controller": {
+    "name": "Advanced UART Controller",
+    "device_type": "UART",
+    "vendor_id": "0x1234",
+    "device_id": "0x5678",
+    "base_address": "0x40011000",
+    "irq_number": 37,
+    "registers": {
+      "CTRL": "0x00",
+      "STATUS": "0x04",
+      "DATA": "0x08",
+      "BAUDRATE": "0x0C",
+      "FIFO_CTRL": "0x10",
+      "INT_ENABLE": "0x14",
+      "INT_STATUS": "0x18",
+      "DMA_CTRL": "0x1C"
+    },
+    "protocols": ["RS232", "RS485", "RS422"],
+    "timing_constraints": {
+      "max_baud_rate": 921600,
+      "min_baud_rate": 9600,
+      "fifo_depth": 64
+    },
+    "power_requirements": {
+      "voltage": "3.3V",
+      "current": "50mA"
+    }
+  },
+  
+  "gpio_controller": {
+    "name": "Multi-Port GPIO Controller",
+    "device_type": "GPIO",
+    "vendor_id": "0xABCD",
+    "device_id": "0xEF01",
+    "base_address": "0x40020000",
+    "irq_number": 23,
+    "registers": {
+      "DIR": "0x00",
+      "DATA": "0x04",
+      "SET": "0x08",
+      "CLR": "0x0C",
+      "INT_EN": "0x10",
+      "INT_STAT": "0x14",
+      "PULL_UP": "0x18",
+      "PULL_DOWN": "0x1C"
+    },
+    "protocols": ["Digital I/O", "PWM", "Interrupt"],
+    "timing_constraints": {
+      "max_frequency": 100000000,
+      "setup_time_ns": 5,
+      "hold_time_ns": 3
+    },
+    "power_requirements": {
+      "voltage": "1.8V-3.3V",
+      "current": "20mA"
+    }
+  },
+  
+  "spi_controller": {
+    "name": "High-Speed SPI Controller",
+    "device_type": "SPI",
+    "vendor_id": "0x2468",
+    "device_id": "0xACE0",
+    "base_address": "0x40013000",
+    "irq_number": 35,
+    "registers": {
+      "CTRL": "0x00",
+      "STATUS": "0x04",
+      "DATA": "0x08",
+      "CLOCK_DIV": "0x0C",
+      "CS_CTRL": "0x10",
+      "FIFO_CTRL": "0x14",
+      "DMA_CTRL": "0x18"
+    },
+    "protocols": ["SPI Mode 0", "SPI Mode 1", "SPI Mode 2", "SPI Mode 3"],
+    "timing_constraints": {
+      "max_clock_hz": 50000000,
+      "min_clock_hz": 1000,
+      "cs_setup_ns": 10,
+      "cs_hold_ns": 10
+    },
+    "power_requirements": {
+      "voltage": "3.3V",
+      "current": "30mA"
+    }
+  },
+  
+  "i2c_controller": {
+    "name": "Multi-Master I2C Controller",
+    "device_type": "I2C",
+    "vendor_id": "0x1357",
+    "device_id": "0x2468",
+    "base_address": "0x40005400",
+    "irq_number": 31,
+    "registers": {
+      "CTRL": "0x00",
+      "STATUS": "0x04",
+      "DATA": "0x08",
+      "ADDR": "0x0C",
+      "CLOCK_CTRL": "0x10",
+      "TIMEOUT": "0x14",
+      "FIFO_CTRL": "0x18"
+    },
+    "protocols": ["I2C Standard", "I2C Fast", "I2C Fast+", "SMBus"],
+    "timing_constraints": {
+      "standard_mode_hz": 100000,
+      "fast_mode_hz": 400000,
+      "fast_plus_mode_hz": 1000000,
+      "timeout_ms": 25
+    },
+    "power_requirements": {
+      "voltage": "3.3V",
+      "current": "15mA"
+    }
+  },
+  
+  "pci_device": {
+    "name": "Network Interface Controller",
+    "device_type": "PCI",
+    "vendor_id": "0x8086",
+    "device_id": "0x1234",
+    "base_address": "0xF0000000",
+    "irq_number": 16,
+    "registers": {
+      "COMMAND": "0x00",
+      "STATUS": "0x04",
+      "REVISION": "0x08",
+      "CACHE_LINE": "0x0C",
+      "BAR0": "0x10",
+      "BAR1": "0x14",
+      "BAR2": "0x18",
+      "BAR3": "0x1C",
+      "BAR4": "0x20",
+      "BAR5": "0x24"
+    },
+    "protocols": ["PCIe 3.0", "MSI", "MSI-X"],
+    "timing_constraints": {
+      "link_speed_gt_s": 8,
+      "link_width": 4,
+      "max_payload_bytes": 256
+    },
+    "power_requirements": {
+      "voltage": "12V/3.3V/1.8V",
+      "current": "2A"
+    }
+  },
+  
+  "usb_controller": {
+    "name": "USB 3.0 Host Controller",
+    "device_type": "USB",
+    "vendor_id": "0x1B73",
+    "device_id": "0x1100",
+    "base_address": "0xF8000000",
+    "irq_number": 18,
+    "registers": {
+      "USBCMD": "0x00",
+      "USBSTS": "0x04",
+      "PAGESIZE": "0x08",
+      "DNCTRL": "0x14",
+      "CRCR": "0x18",
+      "DCBAAP": "0x30",
+      "CONFIG": "0x38"
+    },
+    "protocols": ["USB 3.0", "USB 2.0", "USB 1.1"],
+    "timing_constraints": {
+      "usb3_speed_mbps": 5000,
+      "usb2_speed_mbps": 480,
+      "usb1_speed_mbps": 12,
+      "frame_interval_us": 125
+    },
+    "power_requirements": {
+      "voltage": "5V/3.3V",
+      "current": "900mA"
+    }
+  }
+}
+
